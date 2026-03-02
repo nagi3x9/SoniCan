@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoniCan - Web Audio Visualizer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- メインビュー (キャンバス) -->
+    <main class="visualizer-container">
+      <canvas id="visualizer-canvas"></canvas>
+      <div id="drop-overlay" class="hidden">
+        <p>Drop Audio File Here</p>
+      </div>
+    </main>
+
+    <!-- 設定サイドバー -->
+    <aside class="sidebar">
+      <h2>Settings</h2>
+      
+      <div class="control-group">
+        <label for="color-bg">Background Color</label>
+        <input type="color" id="color-bg" value="#000000">
+      </div>
+
+      <div class="control-group">
+        <label for="color-main">Wave Color 1</label>
+        <input type="color" id="color-main" value="#ffffff">
+      </div>
+
+      <div class="control-group">
+        <label for="color-sub">Wave Color 2</label>
+        <input type="color" id="color-sub" value="#ffffff">
+      </div>
+
+      <div class="control-group">
+        <label for="sensitivity">Sensitivity</label>
+        <input type="range" id="sensitivity" min="0.1" max="2.0" step="0.1" value="1.0">
+      </div>
+
+      <div class="control-group">
+        <label for="smoothing">Smoothing</label>
+        <input type="range" id="smoothing" min="0" max="0.99" step="0.01" value="0.85">
+      </div>
+
+      <div class="control-group">
+        <label for="shape-type">Shape</label>
+        <select id="shape-type">
+          <option value="circle">Circular</option>
+          <option value="wave">Waveform</option>
+          <option value="bars">Frequency Bars</option>
+        </select>
+      </div>
+      
+      <div class="control-group">
+        <label>
+          <input type="checkbox" id="glow-effect" checked> Glow Effect
+        </label>
+      </div>
+    </aside>
+
+    <!-- 下部コントロールパネル -->
+    <footer class="bottom-panel">
+      <div class="file-controls">
+        <input type="file" id="audio-file" accept="audio/*" class="hidden">
+        <label for="audio-file" class="btn btn-primary">Choose Audio File</label>
+        <span id="file-name" class="file-name">No file selected</span>
+      </div>
+
+      <div class="playback-controls">
+        <button id="btn-play" class="btn icon-btn" disabled>▶ Play</button>
+        <button id="btn-stop" class="btn icon-btn" disabled>■ Stop</button>
+      </div>
+
+      <div class="export-controls">
+        <button id="btn-export" class="btn btn-danger" disabled>🎬 Export Video</button>
+        <span id="recording-time" class="recording-time hidden">00:00</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/exporter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
